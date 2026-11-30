@@ -1,4 +1,3 @@
-import os
 import random
 
 def reset_game(_player_hand, _dealer_hand, _deck):
@@ -23,7 +22,7 @@ def initialise_deck(_deck):
 
     # Assign four 10-Kings in the Deck
     for i in range(4):
-        for J in range(4):
+        for j in range(4):
             _deck.append(10)
 
 def deal_card(_active_hand, _deck):
@@ -53,7 +52,7 @@ def show_hand(_active_hand, _DEALER_FIRST=False):
     if not _active_hand:
         print("Hand is Empty!")
     else:
-        print(f"Hand: ", end="")
+        print("Hand: ", end="")
         for i in range(len(_active_hand)):
             # If iterated card is not the last card in the hand, add trailing comma
             if i != (len(_active_hand) - 1):
@@ -71,20 +70,21 @@ def bust(_active_hand):
 
 def play_turn(_player_hand, _dealer_hand, _deck):
     # Deal player starting hand and reveal them
-    print(f"Player's ", end="")
+    print("Player's ", end="")
     for i in range(2):
         deal_card(_player_hand, _deck)
     show_hand(_player_hand)
 
     # Deal dealer's starting hand and reveal first but hide second card
-    print(f"Dealer's ", end="")
+    print("Dealer's ", end="")
     for i in range(2):
         deal_card(_dealer_hand, _deck)
     show_hand(_dealer_hand, True)
 
-    # Peephole check - Run if dealer has natural blackjack
+    # Peek check - Run if dealer has natural blackjack
     if hand_value(_dealer_hand) == 21:
         # Reveal the dealer's hand
+        print("Dealer's ", end="")
         show_hand(_dealer_hand)
         # "Push" if both player and the dealer have natural blackjack
         if hand_value(_player_hand) == 21:
@@ -102,15 +102,21 @@ def play_turn(_player_hand, _dealer_hand, _deck):
         choice = input("Hit or Stand?: ").lower()
         if choice == "hit":
             deal_card(_player_hand, _deck)
+            print("Player's ", end="")
             show_hand(_player_hand)
             if bust(_player_hand):
+                # Reveal the dealer's hidden card before ending the round
+                print("Dealer's ", end="")
+                show_hand(_dealer_hand)
                 return "lose"
             # Auto stand if player hand value is 21
             if hand_value(_player_hand) == 21:
                 break
         elif choice == "stand":
             break
-    
+        else:
+            print("Invalid Input")
+
     # Then Dealer's Turn
     print("== Dealer's Turn ==")
     print("Dealer's ", end="")
@@ -186,6 +192,7 @@ def full_game():
                             reset_game(player_hand, dealer_hand, deck)
                             break
                         elif choice == "n":
+                            print(f"You leave with ${balance}")
                             print("Thanks for playing!")
                             return
                         else:
