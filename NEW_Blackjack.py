@@ -70,8 +70,6 @@ def bust(_active_hand):
     return hand_value(_active_hand) > 21
 
 def play_turn(_player_hand, _dealer_hand, _deck):
-    DEALER = False
-
     # Deal player starting hand and reveal them
     print(f"Player's ", end="")
     for i in range(2):
@@ -95,27 +93,23 @@ def play_turn(_player_hand, _dealer_hand, _deck):
         else:
             return "lose"
 
-    # Start with player
-    while not DEALER:
-        # Auto player win has natural Blackjack (this already skips peephole check)
-        if hand_value(_player_hand) == 21:
-            return "blackjack"
+    # Player natural blackjack (dealer blackjack already handled above)
+    if hand_value(_player_hand) == 21:
+        return "blackjack"
 
-        print("== Player's Turn ==")
-        while True:
-            choice = input("Hit or Stand?").lower()
-            if choice == "hit":
-                deal_card(_player_hand, _deck)
-                show_hand(_player_hand)
-                if bust(_player_hand):
-                    return "lose"
-                # Auto stand if player hand value is 21
-                if hand_value(_player_hand) == 21:
-                    DEALER = True
-                    break
-            elif choice == "stand":
-                DEALER = True
+    print("== Player's Turn ==")
+    while True:
+        choice = input("Hit or Stand?: ").lower()
+        if choice == "hit":
+            deal_card(_player_hand, _deck)
+            show_hand(_player_hand)
+            if bust(_player_hand):
+                return "lose"
+            # Auto stand if player hand value is 21
+            if hand_value(_player_hand) == 21:
                 break
+        elif choice == "stand":
+            break
     
     # Then Dealer's Turn
     print("== Dealer's Turn ==")
