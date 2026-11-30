@@ -2,17 +2,14 @@ import os
 import random
 
 def reset_game(_player_hand, _dealer_hand, _deck):
+
     # Clear player and dealer's hands
     _player_hand.clear()
     _dealer_hand.clear()
 
     # Re-initialise the deck
+    _deck.clear()
     initialise_deck(_deck)
-
-def reset_balance():
-    global balance
-
-    balance = 1000
 
 def initialise_deck(_deck):
     # Assign four Aces in the Deck
@@ -122,13 +119,14 @@ def play_turn(_player_hand, _dealer_hand, _deck):
     
     # Then Dealer's Turn
     print("== Dealer's Turn ==")
-    while True:
+    print("Dealer's ", end="")
+    show_hand(_dealer_hand)
+    while hand_value(_dealer_hand) < 17:
         deal_card(_dealer_hand, _deck)
+        print("Dealer's ", end="")
         show_hand(_dealer_hand)
-        if bust(_dealer_hand):
-            return "win"
-        if hand_value(_dealer_hand) > 17:
-            break
+    if bust(_dealer_hand):
+        return "win"
 
     # Compare Player and Dealer's hand
     if hand_value(_player_hand) > hand_value(_dealer_hand):
@@ -138,9 +136,14 @@ def play_turn(_player_hand, _dealer_hand, _deck):
     else:
         return "push"
 
-def full_game(_player_hand, _dealer_hand, _deck):
+def full_game():
 
+    player_hand = []
+    dealer_hand = []
+    deck = []
     balance = 1000
+
+    reset_game(player_hand, dealer_hand, deck)
     
     print("Welcome to Blackjack!")
     print("1. Play")
@@ -150,15 +153,57 @@ def full_game(_player_hand, _dealer_hand, _deck):
         choice = input("Choice (1/2): ")
 
         match choice:
-            case 1:
-                
+            # Play
+            case "1":
+                while True:
+                    # Input Bet
+                    while True:
+                        print(f"Balance: ${balance}")
+                        bet = input("How much do you want to bet?: ")
+                        if bet.isdigit() and 0 < int(bet) <= balance:
+                            bet = int(bet)
+                            break
+                        else:
+                            print("Invalid input")
 
-                outcome = play_turn(_player_hand, _dealer_hand, _deck)
+                    # Play Game
+                    outcome = play_turn(player_hand, dealer_hand, deck)
 
-                match outcome:
-                    case "win":
-                        balance += 
+                    match outcome:
+                        case "blackjack":
+                            print("Blackjack! You Win!")
+                            balance += bet * 3 // 2
+                        case "win":
+                            print("You Win!")
+                            balance += bet
+                        case "lose":
+                            print("You Lose.")
+                            balance -= bet
+                        case "push":
+                            print("Push!")
 
+                    if balance <= 0:
+                        print("You ran out of money! Game over.")
+                        return
+
+                    while True:
+                        choice = input("Play again? (Y/N): ").lower()
+                        if choice == "y":
+                            reset_game(player_hand, dealer_hand, deck)
+                            break
+                        elif choice == "n":
+                            print("Thanks for playing!")
+                            return
+                        else:
+                            print("Invalid Input")
+            # Quit
+            case "2":
+                print("Goodbye!")
+                return
+            case _:
+                print("Invalid Input")
+
+full_game()
 
 
 
