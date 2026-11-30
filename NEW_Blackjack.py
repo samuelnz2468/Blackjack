@@ -68,7 +68,7 @@ def show_hand(_active_hand, _DEALER_FIRST=False):
 def bust(_active_hand):
     return hand_value(_active_hand) > 21
 
-def play_turn(_player_hand, _dealer_hand, _deck):
+def play_turn(_player_hand, _dealer_hand, _deck, _balance, _bet):
     # Deal player starting hand and reveal them
     print("Player's ", end="")
     for i in range(2):
@@ -102,7 +102,7 @@ def play_turn(_player_hand, _dealer_hand, _deck):
 
     print("== Player's Turn ==")
     while True:
-        choice = input("Hit or Stand?: ").lower()
+        choice = input("Hit/Stand/Double Down?: ").lower()
         if choice == "hit":
             deal_card(_player_hand, _deck)
             print("Player's ", end="")
@@ -117,6 +117,22 @@ def play_turn(_player_hand, _dealer_hand, _deck):
                 break
         elif choice == "stand":
             break
+        elif choice == "double down":
+            if _bet * 2 > _balance:
+                print("You cannot double down more than your balance")
+                continue
+            if len(_player_hand) != 2:
+                print("You can only double down on your starting hand")
+                continue
+            deal_card(_player_hand, _deck)
+            print("Player's ", end="")
+            show_hand(_player_hand)
+            if bust(_player_hand):
+                # Reveal the dealer's hidden card before ending the round
+                print("Dealer's ", end="")
+                show_hand(_dealer_hand)
+                return "lose dd"
+            break
         else:
             print("Invalid Input")
 
@@ -129,12 +145,18 @@ def play_turn(_player_hand, _dealer_hand, _deck):
         print("Dealer's ", end="")
         show_hand(_dealer_hand)
     if bust(_dealer_hand):
+        if choice == "double down":
+            return "win dd"
         return "win"
 
     # Compare Player and Dealer's hand
     if hand_value(_player_hand) > hand_value(_dealer_hand):
+        if choice == "double down":
+            return "win dd"
         return "win"
     elif hand_value(_player_hand) < hand_value(_dealer_hand):
+        if choice == "double down":
+            return "lose dd"
         return "lose"
     else:
         return "push"
@@ -170,7 +192,7 @@ def full_game():
                             print("Invalid input")
 
                     # Play Game
-                    outcome = play_turn(player_hand, dealer_hand, deck)
+                    outcome = play_turn(player_hand, dealer_hand, deck, balance, bet)
 
                     match outcome:
                         case "blackjack":
@@ -184,6 +206,12 @@ def full_game():
                             balance -= bet
                         case "push":
                             print("Push!")
+                        case "win dd":
+                            print("You Win!")
+                            balance += 2 * bet
+                        case "lose dd":
+                            print("You Lose.")
+                            balance -= 2 * bet
 
                     if balance <= 0:
                         print("You ran out of money! Game over.")
