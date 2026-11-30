@@ -118,11 +118,11 @@ def play_turn(_player_hand, _dealer_hand, _deck, _balance, _bet):
         elif choice == "stand":
             break
         elif choice == "double down":
-            if _bet * 2 > _balance:
-                print("You cannot double down more than your balance")
-                continue
             if len(_player_hand) != 2:
                 print("You can only double down on your starting hand")
+                continue            
+            if _bet * 2 > _balance:
+                print("You cannot double down more than your balance")
                 continue
             deal_card(_player_hand, _deck)
             print("Player's ", end="")
