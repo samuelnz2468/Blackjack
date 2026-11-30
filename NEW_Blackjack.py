@@ -95,6 +95,9 @@ def play_turn(_player_hand, _dealer_hand, _deck):
 
     # Player natural blackjack (dealer blackjack already handled above)
     if hand_value(_player_hand) == 21:
+        # Reveal the dealer's hidden card before ending the round
+        print("Dealer's ", end="")
+        show_hand(_dealer_hand)
         return "blackjack"
 
     print("== Player's Turn ==")
