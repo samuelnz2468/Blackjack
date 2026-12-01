@@ -1,4 +1,8 @@
 import random
+import os
+
+def clear_screen():
+    os.system('cls' if os.name == 'nt' else 'clear')
 
 def reset_game(_player_hand, _dealer_hand, _deck):
 
@@ -69,6 +73,8 @@ def bust(_active_hand):
     return hand_value(_active_hand) > 21
 
 def play_turn(_player_hand, _dealer_hand, _deck, _balance, _bet):
+    print()
+
     # Deal player starting hand and reveal them
     print("Player's ", end="")
     for i in range(2):
@@ -80,6 +86,8 @@ def play_turn(_player_hand, _dealer_hand, _deck, _balance, _bet):
     for i in range(2):
         deal_card(_dealer_hand, _deck)
     show_hand(_dealer_hand, True)
+
+    print()
 
     # Peek check - Run if dealer has natural blackjack
     if hand_value(_dealer_hand) == 21:
@@ -105,6 +113,7 @@ def play_turn(_player_hand, _dealer_hand, _deck, _balance, _bet):
         choice = input("Hit/Stand/Double Down?: ").lower()
         if choice == "hit":
             deal_card(_player_hand, _deck)
+            print()
             print("Player's ", end="")
             show_hand(_player_hand)
             if bust(_player_hand):
@@ -125,6 +134,7 @@ def play_turn(_player_hand, _dealer_hand, _deck, _balance, _bet):
                 print("You cannot double down more than your balance")
                 continue
             deal_card(_player_hand, _deck)
+            print()
             print("Player's ", end="")
             show_hand(_player_hand)
             if bust(_player_hand):
@@ -135,6 +145,8 @@ def play_turn(_player_hand, _dealer_hand, _deck, _balance, _bet):
             break
         else:
             print("Invalid Input")
+
+    print()
 
     # Then Dealer's Turn
     print("== Dealer's Turn ==")
@@ -183,6 +195,7 @@ def full_game():
                 while True:
                     # Input Bet
                     while True:
+                        clear_screen()
                         print(f"Balance: ${balance}")
                         bet = input("How much do you want to bet?: ")
                         if bet.isdigit() and 0 < int(bet) <= balance:
@@ -194,28 +207,34 @@ def full_game():
                     # Play Game
                     outcome = play_turn(player_hand, dealer_hand, deck, balance, bet)
 
+                    print()
+
                     match outcome:
                         case "blackjack":
                             print("Blackjack! You Win!")
                             balance += bet * 3 // 2
                         case "win":
-                            print("You Win!")
+                            print("You Win!", end=" ")
                             balance += bet
                         case "lose":
-                            print("You Lose.")
+                            print("You Lose.", end=" ")
                             balance -= bet
                         case "push":
-                            print("Push!")
+                            print("Push!", end=" ")
                         case "win dd":
-                            print("You Win!")
+                            print("You Win!", end=" ")
                             balance += 2 * bet
                         case "lose dd":
-                            print("You Lose.")
+                            print("You Lose.", end=" ")
                             balance -= 2 * bet
 
                     if balance <= 0:
                         print("You ran out of money! Game over.")
                         return
+
+                    print(f"New Balance: ${balance}")
+
+                    print()
 
                     while True:
                         choice = input("Play again? (Y/N): ").lower()
@@ -223,8 +242,8 @@ def full_game():
                             reset_game(player_hand, dealer_hand, deck)
                             break
                         elif choice == "n":
-                            print(f"You leave with ${balance}")
-                            print("Thanks for playing!")
+                            clear_screen()
+                            print(f"You leave with ${balance}. Thanks for playing!")
                             return
                         else:
                             print("Invalid Input")
