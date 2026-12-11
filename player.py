@@ -1,12 +1,9 @@
 class Player:
-    hand = []
-    dealer = False
 
     def __init__(self, name):
         self.name = name
-
-        if name.lower() == "dealer":
-            self.dealer = True
+        self.hand = []
+        self.dealer = name.lower() == "dealer"
 
     def add_to_hand(self, card):
         self.hand.append(card)
@@ -42,28 +39,3 @@ class Player:
                 return self.hand
             else:
                 print(card, end=", ")
-        
-
-d1 = Player("Dealer")
-d1.add_to_hand(1)
-
-
-## == DEALER ==
-# Should show '1' with no trailing comma
-# Should show hand value 1
-d1.show_hand()
-print(d1.hand_value())
-
-d1.add_to_hand(2)
-
-# Should show '1, ##'
-# Should show Hand Value 3
-d1.show_hand()
-print(d1.hand_value())
-
-d1.add_to_hand(3)
-
-# Should show '1, 2, 3'
-# Should show hand value 6
-d1.show_hand()
-print(d1.hand_value())
