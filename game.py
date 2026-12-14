@@ -1,11 +1,15 @@
+import random
+
 class Game:
     def __init__(self):
         self.deck = []
         self.initialise_deck()
     
+    # Returns the number of cards in the deck
     def num_cards_in_deck(self):
         return len(self.deck)
     
+    # Resets the deck to 52 cards
     def initialise_deck(self):
         # Clear deck content first
         self.clear_deck()
@@ -28,5 +32,11 @@ class Game:
         for i in range(4):
             self.deck.append(11)
 
+    # Clears the deck to 0 cards
     def clear_deck(self):
         self.deck.clear()
+
+    def deal_card(self):
+        random_card = self.deck.pop(random.randrange(len(self.deck)))
+        
+        return random_card

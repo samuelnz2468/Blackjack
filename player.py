@@ -24,18 +24,13 @@ class Player:
         return total
 
     def show_hand(self):
-        if self.dealer:
-            if len(self.hand) == 2:
-                for index, card in enumerate(self.hand):
-                    if index == len(self.hand) - 1:
-                        print("##")
-                        return self.hand
-                    else:
-                        print(card, end=", ")
+        if not self.hand:
+            return "(empty)"
 
-        for index, card in enumerate(self.hand):
-            if index == len(self.hand) - 1:
-                print(card)
-                return self.hand
-            else:
-                print(card, end=", ")
+        cards = [str(card) for card in self.hand]
+
+        # Hide the dealer's second card while they hold their starting hand
+        if self.dealer and len(self.hand) == 2:
+            cards[-1] = "##"
+
+        return ", ".join(cards)
