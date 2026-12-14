@@ -1,9 +1,7 @@
-class Player:
+class User:
 
-    def __init__(self, name):
-        self.name = name
+    def __init__(self):
         self.hand = []
-        self.dealer = name.lower() == "dealer"
 
     def add_to_hand(self, card):
         self.hand.append(card)
@@ -29,8 +27,32 @@ class Player:
 
         cards = [str(card) for card in self.hand]
 
-        # Hide the dealer's second card while they hold their starting hand
-        if self.dealer and len(self.hand) == 2:
+        return ", ".join(cards)
+
+
+class Dealer(User):
+    def show_hand(self):
+        if not self.hand:
+            return "(empty)"
+
+        cards = [str(card) for card in self.hand]
+
+        if len(self.hand) == 2:
             cards[-1] = "##"
 
         return ", ".join(cards)
+
+class Player(User):
+    def __init__(self):
+        self.balance = 1000
+        super().__init__(self)
+
+    def place_bet(self, bet):
+        bet_placed = bet
+
+        self.balance -= bet_placed
+
+        return bet_placed
+
+    def reset_balance(self):
+        self.balance = 1000

@@ -9,6 +9,17 @@ class Game:
     def num_cards_in_deck(self):
         return len(self.deck)
     
+    # Reveals the cards remaining in the deck
+    def reveal_deck(self):
+
+        if not self.deck:
+            return "(empty)"
+        
+        cards = [str(card) for card in self.deck]
+
+        return ", ".join(cards)
+
+
     # Resets the deck to 52 cards
     def initialise_deck(self):
         # Clear deck content first
