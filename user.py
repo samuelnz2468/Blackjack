@@ -29,7 +29,6 @@ class User:
 
         return ", ".join(cards)
 
-
 class Dealer(User):
     def show_hand(self):
         if not self.hand:

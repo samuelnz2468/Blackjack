@@ -1,6 +1,6 @@
 import random
 
-class Game:
+class Deck:
     def __init__(self):
         self.deck = []
         self.initialise_deck()
@@ -18,7 +18,6 @@ class Game:
         cards = [str(card) for card in self.deck]
 
         return ", ".join(cards)
-
 
     # Resets the deck to 52 cards
     def initialise_deck(self):

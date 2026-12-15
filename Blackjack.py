@@ -1,5 +1,5 @@
 from Player, Dealer import user
-from game import Game
+from deck import Deck
 
 game = Game()
 
