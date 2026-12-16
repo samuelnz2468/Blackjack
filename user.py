@@ -44,8 +44,9 @@ class Dealer(User):
 class Player(User):
     def __init__(self):
         self.balance = 1000
-        super().__init__(self)
+        super().__init__()
 
+    # Returns and deducts bet from balance
     def place_bet(self, bet):
         bet_placed = bet
 
