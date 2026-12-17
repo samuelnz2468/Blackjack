@@ -29,8 +29,11 @@ class User:
 
         return ", ".join(cards)
 
+    def clear_hand(self):
+        self.hand.clear()
+
 class Dealer(User):
-    def show_hand(self):
+    def show_first_hand(self):
         if not self.hand:
             return "(empty)"
 

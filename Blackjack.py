@@ -25,6 +25,12 @@ while True:
         # Play Game
         case 1:
             while True:
+                # Clear and Reset Deck and Hands
+                p1.clear_hand()
+                d1.clear_hand()
+                deck.initialise_deck()
+
+                print()
                 print(f"Balance: ${p1.balance}")
 
                 # Prompt player to place bet
@@ -46,23 +52,48 @@ while True:
 
                 # After cards are dealt, reveal both player and dealer's hands
                 print(p1.show_hand())
-                print(d1.show_hand())
+                print(d1.show_first_hand())
 
                 # Prompt player to hit or stand
-                choice = input("Hit or Stand?").lower()
+                while True:
+                    choice = input("Hit or Stand?: ").lower()
 
-                match choice:
-                    case "hit":
-                        p1.add_to_hand(deck.deal_card())
-                        p1.show_hand()
-                        if p1.hand_value() > 21:
-                            print("Bust! Dealer wins!")
+                    match choice:
+                        case "hit":
+                            p1.add_to_hand(deck.deal_card())
+                            print(p1.show_hand())
+                            if p1.hand_value() > 21:
+                                p1.update_balance(-bet)
+                                print("Bust! Dealer wins!")
+                                break
+                        case "stand":
+                            print(d1.show_hand())
+                            while d1.hand_value() < 18:
+                                d1.add_to_hand(deck.deal_card())
+                                print(d1.show_hand())
+                            if d1.hand_value() > 21:
+                                p1.update_balance(bet)
+                                print("Dealer Bust! You Win!")
+                            else:
+                                p1.update_balance(-bet)
+                                print("Dealer Wins!")
                             break
-                    case "stand":
-                        # Todo
-                        pass
-                    case _:
-                        print("Invalid Input")       
+                        case _:
+                            print("Invalid Input")   
+
+                # If Player runs out of money
+                if p1.balance == 0:
+                    while True:
+                        choice = input("You ran out of money! Play again? (Y/N): ").lower() 
+
+                        match choice:
+                            case "y":
+                                break
+                            case "n":
+                                 print("Thank you for playing!")
+                                 sys.exit()
+                            case _:
+                                print("Invalid Input")
         # Quit Game
         case 2:
             print("Thanks for playing!")
