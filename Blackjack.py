@@ -1,29 +1,71 @@
 from user import Player, Dealer
 from deck import Deck
-
-deck = Deck()
+import sys
 
 p1 = Player()
 d1 = Dealer()
+deck = Deck()
 
+# Open Application
 while True:
+    print("Welcome to Blackjack!")
+    print("1) Play Game")
+    print("2) Quit Game")
+    print()
 
-    print(f"Balance: ${p1.balance()}")
-
+    # Prompt user to enter menu option
     while True:
-        bet = int(input("How much do you want to bet?"))
-        if bet <= p1.balance():
+        menu_option = int(input("Select 1 or 2: "))
+        if menu_option == 1 or menu_option == 2:
             break
         else:
-            print("Invalid bet")
+            print("Invalid Input")
 
-    while True:
-        choice = input("Hit or Stand?").lower()
+    match menu_option:
+        # Play Game
+        case 1:
+            while True:
+                print(f"Balance: ${p1.balance}")
 
-        match choice:
-            case "hit":
-                # Todo
-            case "stand":
-                # Todo
-            case _:
-                print("Invalid input")
+                # Prompt player to place bet
+                while True:
+                    bet = int(input("How much you want to bet?: "))
+                    if bet > 0 and bet <= p1.balance:
+                        break
+                    else:
+                        print("Invalid Input")
+
+                # Upon successful bet, deal 2 random cards to the player, then to the dealer
+                for i in range(2):
+                    # Deal to the player
+                    p1.add_to_hand(deck.deal_card())
+                    # Deal to the dealer after the player has been dealt two cards
+                    if i == 1:
+                        for j in range(2):
+                            d1.add_to_hand(deck.deal_card())
+
+                # After cards are dealt, reveal both player and dealer's hands
+                print(p1.show_hand())
+                print(d1.show_hand())
+
+                # Prompt player to hit or stand
+                choice = input("Hit or Stand?").lower()
+
+                match choice:
+                    case "hit":
+                        p1.add_to_hand(deck.deal_card())
+                        p1.show_hand()
+                        if p1.hand_value() > 21:
+                            print("Bust! Dealer wins!")
+                            break
+                    case "stand":
+                        # Todo
+                        pass
+                    case _:
+                        print("Invalid Input")       
+        # Quit Game
+        case 2:
+            print("Thanks for playing!")
+            sys.exit()
+        case _:
+            print("Invalid Input")

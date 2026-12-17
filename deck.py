@@ -46,6 +46,7 @@ class Deck:
     def clear_deck(self):
         self.deck.clear()
 
+    # Deal a random card from the deck
     def deal_card(self):
         random_card = self.deck.pop(random.randrange(len(self.deck)))
         

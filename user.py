@@ -45,16 +45,11 @@ class Player(User):
     def __init__(self):
         self.balance = 1000
         super().__init__()
-        bet_placed = bet
-
-        self.balance -= bet_placed
-
-        return bet_placed
 
     # Reset balance to 1000
     def reset_balance(self):
         self.balance = 1000
 
-    # Return balance
-    def balance(self):
-        return self.balance
+    # Update balance (+ or - bet)
+    def update_balance(self, amount):
+        self.balance += amount
