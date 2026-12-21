@@ -76,7 +76,7 @@ while True:
                                 break
                         case "stand":
                             print(d1.show_hand())
-                            while d1.hand_value() < 18:
+                            while d1.hand_value() < 17:
                                 d1.add_to_hand(deck.deal_card())
                                 print(d1.show_hand())
                             if d1.hand_value() > 21:
@@ -95,20 +95,29 @@ while True:
                         case _:
                             print("Invalid Input")
 
-                # If Player runs out of money
-                if p1.balance == 0:
-                    while True:
-                        choice = input("You ran out of money! Play again? (Y/N): ").lower() 
+                while True:
+                    if p1.balance == 0:
+                        choice = input("You ran out of money! Play again? (Y/N): ").lower()
+                    else:
+                        choice = input("Play again? (Y/N: )").lower()
 
-                        match choice:
-                            case "y":
+                    match choice:
+                        case "y":
+                            if p1.balance == 0:
                                 p1.reset_balance()
-                                break
-                            case "n":
-                                 print("Thank you for playing!")
-                                 sys.exit()
-                            case _:
-                                print("Invalid Input")
+                            break
+                        case "n":
+                             print("Thank you for playing!")
+                             break
+                        case _:
+                            print("Invalid Input")
+
+                if choice == "n":
+                    if p1.balance == 0:
+                        p1.reset_balance()
+                    break
+
+
         # Quit Game
         case 2:
             print("Thanks for playing!")
