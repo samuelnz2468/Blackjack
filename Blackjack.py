@@ -15,7 +15,11 @@ while True:
 
     # Prompt user to enter menu option
     while True:
-        menu_option = int(input("Select 1 or 2: "))
+        try:
+            menu_option = int(input("Select 1 or 2: "))
+        except ValueError:
+            print("Invalid Input")
+            continue
         if menu_option == 1 or menu_option == 2:
             break
         else:
@@ -35,7 +39,11 @@ while True:
 
                 # Prompt player to place bet
                 while True:
-                    bet = int(input("How much you want to bet?: "))
+                    try:
+                        bet = int(input("How much you want to bet?: "))
+                    except ValueError:
+                        print("Invalid Input")
+                        continue
                     if bet > 0 and bet <= p1.balance:
                         break
                     else:
@@ -75,11 +83,17 @@ while True:
                                 p1.update_balance(bet)
                                 print("Dealer Bust! You Win!")
                             else:
-                                p1.update_balance(-bet)
-                                print("Dealer Wins!")
+                                if d1.hand_value() > p1.hand_value():
+                                    p1.update_balance(-bet)
+                                    print("Dealer Wins!")
+                                elif d1.hand_value() == p1.hand_value():
+                                    print("Tie, Push!")
+                                else:
+                                    p1.update_balance(bet)
+                                    print("You Win!")
                             break
                         case _:
-                            print("Invalid Input")   
+                            print("Invalid Input")
 
                 # If Player runs out of money
                 if p1.balance == 0:
@@ -88,6 +102,7 @@ while True:
 
                         match choice:
                             case "y":
+                                p1.reset_balance()
                                 break
                             case "n":
                                  print("Thank you for playing!")
