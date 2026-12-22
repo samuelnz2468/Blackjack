@@ -1,5 +1,6 @@
 from user import Player, Dealer
 from deck import Deck
+from helper import clear_screen
 import sys
 
 p1 = Player()
@@ -34,7 +35,7 @@ while True:
                 d1.clear_hand()
                 deck.initialise_deck()
 
-                print()
+                clear_screen()
                 print(f"Balance: ${p1.balance}")
 
                 # Prompt player to place bet
@@ -57,6 +58,27 @@ while True:
                     if i == 1:
                         for j in range(2):
                             d1.add_to_hand(deck.deal_card())
+
+                # Player Natural Blackjack check
+                if p1.hand_value() == 21:
+                    if d1.hand_value() == 21:
+                        d1.show_hand()
+                        print("Both Player and Dealer natural blackjack! Push!")
+                        break
+                    else:
+                        d1.show_hand()
+                        print("Player Natural Blackjack! You Win!")
+                        p1.update_balance(1.5 * bet)
+                        break
+                
+                # Dealer Natural Blackjack Check
+                if d1.hand_value() == 21:
+                    d1.show_hand()
+                    print("Dealer natural blackjack. You Lose.")
+                    p1.update_balance(-bet)
+                    break
+
+                
 
                 # After cards are dealt, reveal both player and dealer's hands
                 print(p1.show_hand())
